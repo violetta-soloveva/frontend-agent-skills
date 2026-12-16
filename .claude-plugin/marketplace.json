@@ -4,20 +4,20 @@
     "name": "Violetta Soloveva"
   },
   "metadata": {
-    "description": "Custom Claude Code skills for frontend work: commits, PRs, tests, vulnerabilities."
+    "description": "Custom Claude Code skills for frontend work: commits, PRs, tests, test reviews, vulnerabilities."
   },
   "plugins": [
     {
       "name": "team-skills",
       "source": "./bundle",
-      "description": "All team skills in one install: commit messages, PR descriptions, frontend unit tests, npm vulnerability fixes.",
-      "version": "0.2.0"
+      "description": "All team skills in one install: commit messages, PR descriptions, frontend unit tests and test reviews, npm vulnerability fixes.",
+      "version": "0.3.0"
     },
     {
       "name": "add-unit-test-frontend",
       "source": "./add-unit-test-frontend",
-      "description": "Add or review unit tests (Testing Library on Vitest or Jest) in React frontend projects.",
-      "version": "0.2.0"
+      "description": "Add unit tests (Testing Library on Vitest or Jest) in React frontend projects.",
+      "version": "0.3.0"
     },
     {
       "name": "commit-message",
@@ -42,6 +42,15 @@
       "source": "./resolve-vulnerabilities",
       "description": "Resolve High and Critical npm dependency vulnerabilities from osv-scanner or npm audit.",
       "version": "0.1.0"
+    },
+    {
+      "name": "review-unit-test-frontend",
+      "source": "./review-unit-test-frontend",
+      "description": "Review the tests in a PR for missing and lost coverage, tests that prove nothing, unneeded tests, misleading names and repeated setup.",
+      "version": "0.1.0",
+      "dependencies": [
+        "add-unit-test-frontend"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: add-unit-test-frontend
-description: Add or review unit tests (logic and component tests with Testing Library, on Vitest or Jest) in React frontend projects. Use when the user asks to add, write or review tests for a file, function, component or hook, and also after you implement a feature or bug fix whose new or changed logic has no tests, to propose what is worth covering. With a named target it writes the tests; otherwise it proposes and asks before writing. Not for tests that already fail (use fix-unit-test-frontend).
+description: Add unit tests (logic and component tests with Testing Library, on Vitest or Jest) in React frontend projects. Use when the user asks to add or write tests for a file, function, component or hook, and also after you implement a feature or bug fix whose new or changed logic has no tests, to propose what is worth covering. With a named target it writes the tests; otherwise it proposes and asks before writing. Not for tests that already fail (use fix-unit-test-frontend) or for reviewing tests (the user runs /review-unit-test-frontend).
 ---
 
 # Writing frontend unit tests
@@ -14,7 +14,7 @@ Multi-page flows, real backend contracts and real-browser behavior (layout, scro
 
 The goal is not maximum coverage. A test earns its place when it protects code that is likely to break and would otherwise cost QA manual checks.
 
-This skill adds and reviews tests. Fixing tests that already fail is a different job (first deciding whether the code or the test is wrong), covered by the `fix-unit-test-frontend` skill. If existing tests fail while you work here, don't adjust them to pass: report them and suggest `/fix-unit-test-frontend`.
+This skill adds tests. Reviewing existing tests is covered by `/review-unit-test-frontend`, which only the user can start: suggest it when they ask for a review. Fixing tests that already fail is a different job (first deciding whether the code or the test is wrong), covered by the `fix-unit-test-frontend` skill. If existing tests fail while you work here, don't adjust them to pass: report them and suggest `/fix-unit-test-frontend`.
 
 The skill works across projects, so it names concepts, not files. Step 1 maps each concept to the current project. The examples in parentheses come from one project and only show what to look for.
 
@@ -22,7 +22,7 @@ The skill works across projects, so it names concepts, not files. Step 1 maps ea
 
 How the skill was invoked decides whether you write tests right away or propose first.
 
-**Target given**: the user names a file, folder, function, component or hook ("add tests for `bulkValidationErrors.ts`", "test `useDialog`"), or asks to review specific test files. They've already decided what to cover, so go ahead: steps 1–8 below. You still stop and ask when step 3's testability check says the component needs a split.
+**Target given**: the user names a file, folder, function, component or hook ("add tests for `bulkValidationErrors.ts`", "test `useDialog`"). They've already decided what to cover, so go ahead: steps 1–8 below. You still stop and ask when step 3's testability check says the component needs a split.
 
 **No target**: the skill is invoked bare, with something like "check my changes" or "what should I test here", or you started it yourself after implementing a feature or fix (the user didn't ask for tests). Don't write tests yet. The user hasn't decided what's worth covering, and writing tests for every changed file produces exactly the low-value tests this skill is meant to prevent. Instead:
 
@@ -217,18 +217,3 @@ Each of these looks plausible and proves nothing or breaks on refactors:
    - missing accessible names you worked around with `getByTestId`
    - **Mocks that could be global**, as questions to the user (see "Repeated mocks that could be global").
    - **Shared setup to move**, if you found any: each duplicate as `file:line`, what it duplicates (an existing shared helper, or the same helper in other files), and where it should live in the shared folder. Leave this section out when there's nothing to report.
-
-## 9. Reviewing tests
-
-When the task is to review tests ("review the tests in X", "check this test file"), report only. Don't edit the test files, the shared test folder or the source, even when a fix looks obvious. The user asked for an opinion, and edits would mix the review with changes they haven't agreed to.
-
-Check the files under review against everything in this skill (what's worth testing, mocking policy, naming, anti-patterns, weak assertions, missing cases), against the shared test folder and against each other. You may run the tests, and you may break a rule in the source temporarily to see whether a test catches it, as long as you restore it exactly.
-
-Structure the review as:
-
-- **Issues**: each as `file:line`, what's wrong and the suggested fix, most important first.
-- **Missing cases**: behaviors worth covering that no test checks.
-- **Mocks that could be global** and **Shared setup to move**, as in step 8.
-- **Possible bugs in the source** noticed along the way, as questions.
-
-End by asking which fixes to apply.

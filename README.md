@@ -9,8 +9,9 @@ Agent skills for frontend work, for Claude Code and Codex. Each skill is a folde
 | `commit-message` | Suggests 3+ commit message variants with the `US-<number>` task from the branch (skipped on `develop`, `staging`, `main`, `prod`). |
 | `pr-description` | Fills the repo's PR template for the current branch. |
 | `resolve-vulnerabilities` | Fixes High/Critical npm vulnerabilities reported by osv-scanner or `npm audit`; lower ones only when easy. Asks before overrides, major bumps, or ignores. |
-| `add-unit-test-frontend` | Writes and reviews unit tests (Testing Library on Vitest or Jest) in any React frontend; it maps the project's own test setup first: what to test, smallest test level, mocking at boundaries, flags components that need too many mocks. Also starts on its own after feature work to propose (not write) missing tests. |
+| `add-unit-test-frontend` | Writes unit tests (Testing Library on Vitest or Jest) in any React frontend; it maps the project's own test setup first: what to test, smallest test level, mocking at boundaries, flags components that need too many mocks. Also starts on its own after feature work to propose (not write) missing tests. |
 | `fix-unit-test-frontend` | Fixes failing frontend unit tests: first decides if the failure is an intended behavior change (fix the test), a regression (report, fix the code after asking) or a broken/flaky test (fix the test), then fixes the right side. Also starts on its own when tests fail after a change. |
+| `review-unit-test-frontend` | Reviews the tests in a PR (or in files you name) for missing and lost coverage, tests that prove nothing, tests you don't need, misleading names and repeated setup, then adds the comments you pick to your pending GitHub review. You start it yourself (`/review-unit-test-frontend:review-unit-test-frontend <PR>`); it never starts on its own and never posts anything you didn't pick. Installing it also installs `add-unit-test-frontend`, whose rules it uses. |
 
 ## Install (Claude Code, all repos)
 
@@ -64,7 +65,7 @@ The skills use the open Agent Skills format, so Codex can run them too. The `/pl
 
 3. Restart Codex.
 
-Copied skills don't update on their own: pull the repo and copy them again to get changes. Skip the `bundle/` and `.claude-plugin/` folders; they are for Claude Code only.
+Copy `add-unit-test-frontend` along with `review-unit-test-frontend`, which uses its rules. Copied skills don't update on their own: pull the repo and copy them again to get changes. Skip the `bundle/` and `.claude-plugin/` folders; they are for Claude Code only.
 
 ## Changing the skills
 
