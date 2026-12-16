@@ -40,8 +40,8 @@
     {
       "name": "resolve-vulnerabilities",
       "source": "./resolve-vulnerabilities",
-      "description": "Resolve High and Critical npm dependency vulnerabilities from osv-scanner or npm audit.",
-      "version": "0.1.0"
+      "description": "Resolve High and Critical npm dependency vulnerabilities from osv-scanner or npm audit, by merging the base branch when it has the fix or by updating packages.",
+      "version": "0.2.0"
     },
     {
       "name": "review-unit-test-frontend",
